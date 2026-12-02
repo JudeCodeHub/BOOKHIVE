@@ -1,5 +1,9 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
+import { EditorSkeleton } from "@/components/forms/editor-skeleton";
+
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
@@ -8,7 +12,13 @@ import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { FormField } from "@/components/forms/form-field";
-import { RichTextEditor } from "@/components/forms/rich-text-editor";
+// Tiptap is the biggest dependency in the app. Loading it separately lets the rest of the
+// form — every other field, and Save — become usable while the editor is still arriving
+// (checklist step 389).
+const RichTextEditor = dynamic(
+  () => import("@/components/forms/rich-text-editor").then((m) => m.RichTextEditor),
+  { ssr: false, loading: () => <EditorSkeleton /> },
+);
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";

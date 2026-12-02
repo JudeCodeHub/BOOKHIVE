@@ -22,7 +22,7 @@ import { FormAlert } from "@/features/auth/auth-card";
 import { useErrorMessage } from "@/features/auth/errors";
 import { ScanInput } from "@/features/desk/scan-input";
 import { playSound, type DeskSound } from "@/features/desk/sounds";
-import { DataTable } from "@/features/reports/charts";
+import { DataTable } from "@/features/reports/data-table";
 import { Pager } from "@/features/staff/pager";
 import { api, type Schema } from "@/lib/api";
 import { cn } from "@/lib/utils";

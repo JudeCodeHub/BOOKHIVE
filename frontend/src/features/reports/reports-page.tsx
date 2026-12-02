@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 import { useState, type ReactNode } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Download } from "lucide-react";
@@ -15,7 +17,25 @@ import { Pager } from "@/features/staff/pager";
 import { useMoney } from "@/lib/formats";
 import { api, type Schema } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import { BarList, ColumnChart, DataTable, NumbersTable, StatTile, TimeChart } from "./charts";
+import { ChartSkeleton, DataTable, NumbersTable, StatTile } from "./data-table";
+
+// The three Recharts components are the heaviest thing in the admin console by a wide margin,
+// and they render below the date range and the tab row. Splitting them out lets the page frame
+// and the numbers arrive first (checklist step 389). ssr: false: Recharts measures its
+// container, so prerendering it on the server only to redraw in the browser is wasted work.
+const charts = () => import("./charts");
+const TimeChart = dynamic(() => charts().then((m) => m.TimeChart), {
+  ssr: false,
+  loading: () => <ChartSkeleton />,
+});
+const ColumnChart = dynamic(() => charts().then((m) => m.ColumnChart), {
+  ssr: false,
+  loading: () => <ChartSkeleton />,
+});
+const BarList = dynamic(() => charts().then((m) => m.BarList), {
+  ssr: false,
+  loading: () => <ChartSkeleton />,
+});
 import { DateRangePicker, SincePicker } from "./date-range-picker";
 import { REPORTS, useReportRange, type GroupBy, type ReportName } from "./report-range";
 

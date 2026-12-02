@@ -1,12 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarDays, Clock, MapPin, QrCode as QrIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { HexLoader } from "@/components/brand/hex-loader";
-import { QrCode } from "@/components/common/qr-code";
+// The QR code only appears once the member taps "show ticket", but drawing it needs the zxing
+// encoder. Loading it with the dialog keeps it off this page's first load, which members open
+// on a phone (checklist step 389).
+const QrCode = dynamic(() => import("@/components/common/qr-code").then((m) => m.QrCode), {
+  ssr: false,
+});
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
