@@ -2,7 +2,6 @@ package lk.bookhive.circulation.service;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -112,20 +111,19 @@ public class LoanHistoryService {
       found = loans.findByStatusInOrderByDueDate(LoanRepository.OPEN, request);
     }
     List<LoanView> views = withCopies(found.getContent());
-    // One lookup per member on the page, not per loan
-    Map<UUID, Borrower> members = new HashMap<>();
-    Map<UUID, User> users = new HashMap<>();
+    // Two queries for the whole page, not two per borrower. Memoising per member used to help
+    // only when one member had several loans on the page; a page of twenty loans by twenty
+    // members still ran forty queries (checklist step 390).
+    Map<UUID, Borrower> members =
+        borrowers.byIds(views.stream().map(v -> v.loan().getMemberId()).toList());
+    Map<UUID, User> users =
+        authService.findUsers(members.values().stream().map(Borrower::userId).toList());
     List<OpenLoan> rows =
         views.stream()
             .map(
                 view -> {
-                  Borrower borrower =
-                      members.computeIfAbsent(
-                          view.loan().getMemberId(), id -> borrowers.byId(id).orElse(null));
-                  User user =
-                      borrower == null
-                          ? null
-                          : users.computeIfAbsent(borrower.userId(), authService::getProfile);
+                  Borrower borrower = members.get(view.loan().getMemberId());
+                  User user = borrower == null ? null : users.get(borrower.userId());
                   long late =
                       view.overdue() ? ChronoUnit.DAYS.between(view.loan().getDueDate(), today) : 0;
                   return new OpenLoan(

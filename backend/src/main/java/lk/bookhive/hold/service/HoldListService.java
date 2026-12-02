@@ -1,7 +1,6 @@
 package lk.bookhive.hold.service;
 
 import java.time.LocalDate;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -114,16 +113,18 @@ public class HoldListService {
     LocalDate today = time.today();
     Map<UUID, LendableCopy> copies =
         catalog.byIds(ready.getContent().stream().map(Hold::getAssignedCopyId).toList());
-    Map<UUID, User> users = new HashMap<>();
+    // Three queries for the whole page, not three per row: the copies above, then the members
+    // waiting, then their accounts for the name and phone to call them on (checklist step 390).
+    Map<UUID, Borrower> members =
+        borrowers.byIds(ready.getContent().stream().map(Hold::getMemberId).toList());
+    Map<UUID, User> users =
+        authService.findUsers(members.values().stream().map(Borrower::userId).toList());
     List<ShelfRow> rows =
         ready.getContent().stream()
             .map(
                 hold -> {
-                  Borrower borrower = borrowers.byId(hold.getMemberId()).orElse(null);
-                  User user =
-                      borrower == null
-                          ? null
-                          : users.computeIfAbsent(borrower.userId(), authService::getProfile);
+                  Borrower borrower = members.get(hold.getMemberId());
+                  User user = borrower == null ? null : users.get(borrower.userId());
                   return new ShelfRow(
                       hold,
                       copies.get(hold.getAssignedCopyId()),
