@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 import type { ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -17,7 +19,16 @@ import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/features/auth/auth-card";
 import { useAuthErrorMessage } from "@/features/auth/errors";
 import { dayAsDate } from "@/features/events/library-dates";
-import { NumbersTable, TimeChart } from "@/features/reports/charts";
+import { ChartSkeleton, NumbersTable } from "@/features/reports/data-table";
+
+// The one chart on this page costs more than everything else here put together, and it sits
+// below the cards staff actually come for. Loading it separately lets the numbers paint first
+// (checklist step 389). ssr: false because Recharts measures the container, which needs a
+// browser — prerendering it on the server only to redraw it is wasted work.
+const TimeChart = dynamic(() => import("@/features/reports/charts").then((m) => m.TimeChart), {
+  ssr: false,
+  loading: () => <ChartSkeleton />,
+});
 import { Link } from "@/i18n/navigation";
 import { useMoney } from "@/lib/formats";
 import { api, type Schema } from "@/lib/api";

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter } from "next-intl";
 import {
   Bar,
   BarChart,
@@ -253,79 +253,5 @@ function TooltipRow({ color, label, value }: { color: string; label: string; val
       <span aria-hidden className="h-0.5 w-3 rounded" style={{ background: color }} />
       <span className="text-muted-foreground">{label}</span>
     </p>
-  );
-}
-
-/** A headline number: label, value, optional note. */
-export function StatTile({ label, value, note }: { label: string; value: string; note?: string }) {
-  return (
-    <div className="grid gap-1 rounded-lg border bg-card p-4">
-      <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="font-heading text-2xl font-semibold tabular-nums">{value}</p>
-      {note && <p className="text-xs text-muted-foreground">{note}</p>}
-    </div>
-  );
-}
-
-/** The chart's numbers as a table, folded away until asked for. */
-export function NumbersTable({
-  headers,
-  rows,
-  numeric,
-}: {
-  headers: string[];
-  rows: (string | number)[][];
-  /** Which columns are numbers (right-aligned) */
-  numeric: boolean[];
-}) {
-  const t = useTranslations("Reports");
-  return (
-    <details className="group rounded-md border">
-      <summary className="cursor-pointer px-3 py-2 text-sm text-muted-foreground hover:text-foreground">
-        {t("showNumbers")}
-      </summary>
-      <div className="max-h-96 overflow-auto border-t">
-        <DataTable headers={headers} rows={rows} numeric={numeric} />
-      </div>
-    </details>
-  );
-}
-
-export function DataTable({
-  headers,
-  rows,
-  numeric,
-}: {
-  headers: string[];
-  rows: (string | number)[][];
-  numeric: boolean[];
-}) {
-  return (
-    <table className="w-full text-sm">
-      <thead className="sticky top-0 bg-muted">
-        <tr>
-          {headers.map((h, i) => (
-            <th
-              key={h}
-              scope="col"
-              className={`px-3 py-2 font-medium ${numeric[i] ? "text-right" : "text-left"}`}
-            >
-              {h}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row, r) => (
-          <tr key={r} className="border-t">
-            {row.map((cell, i) => (
-              <td key={i} className={`px-3 py-1.5 ${numeric[i] ? "text-right tabular-nums" : ""}`}>
-                {cell}
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
   );
 }
