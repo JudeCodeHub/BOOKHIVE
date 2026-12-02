@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Noto_Sans, Noto_Sans_Sinhala, Noto_Sans_Tamil } from "next/font/google";
 import { notFound } from "next/navigation";
 import * as rootParams from "next/root-params";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { QueryProvider } from "@/components/providers/query-provider";
+import { ServiceWorkerRegistration } from "@/components/providers/service-worker";
 import { SessionProvider } from "@/components/providers/session-provider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -53,8 +54,23 @@ export async function generateMetadata(): Promise<Metadata> {
       description: t("description"),
     },
     twitter: { card: "summary_large_image" },
+    // iOS ignores the manifest icons for "Add to Home Screen" and uses this one
+    appleWebApp: { capable: true, title: "BookHive", statusBarStyle: "default" },
+    icons: { apple: "/apple-touch-icon.png" },
   };
 }
+
+/**
+ * Tints the browser's own UI around the page — the Android address bar, and the title bar once
+ * BookHive is installed from the home screen (checklist step 388). Two colours, because the app
+ * has a dark mode and a honey-coloured bar above a dark page looks broken.
+ */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f59e0b" }, // --primary (Honey)
+    { media: "(prefers-color-scheme: dark)", color: "#1c1917" }, // --background (dark)
+  ],
+};
 
 /** Root layout: everything under /en, /si, /ta. */
 export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {
@@ -86,6 +102,8 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
           <ThemeProvider>
             <QueryProvider>
               <SessionProvider>{children}</SessionProvider>
+              {/* Installs the offline fallback (step 388); renders nothing */}
+              <ServiceWorkerRegistration />
               {/* Pop-up notifications: toast.success("Book renewed") from any client component */}
               <Toaster richColors closeButton />
             </QueryProvider>
