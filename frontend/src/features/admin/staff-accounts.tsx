@@ -11,6 +11,7 @@ import { z } from "zod";
 import { HexLoader } from "@/components/brand/hex-loader";
 import { FormField } from "@/components/forms/form-field";
 import { Badge } from "@/components/ui/badge";
+import { Select } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -294,7 +295,6 @@ function InviteForm({ onDone }: { onDone: () => void }) {
     },
   });
   const { errors, isSubmitting } = form.formState;
-  const selectClass = "h-8 rounded-lg border bg-transparent px-2.5 text-sm";
 
   const applyFieldErrors = useFieldErrors();
   const onSubmit = form.handleSubmit(async (values) => {
@@ -333,19 +333,19 @@ function InviteForm({ onDone }: { onDone: () => void }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label={t("role")} hint={t("roleHint")} error={errors.role?.message}>
           {(field) => (
-            <select className={selectClass} {...field} {...form.register("role")}>
+            <Select {...field} {...form.register("role")}>
               <option value="LIBRARIAN">{t("roles.LIBRARIAN")}</option>
               <option value="ADMIN">{t("roles.ADMIN")}</option>
-            </select>
+            </Select>
           )}
         </FormField>
         <FormField label={t("language")} hint={t("languageHint")}>
           {(field) => (
-            <select className={selectClass} {...field} {...form.register("preferredLanguage")}>
+            <Select {...field} {...form.register("preferredLanguage")}>
               <option value="en">English</option>
               <option value="si">සිංහල</option>
               <option value="ta">தமிழ்</option>
-            </select>
+            </Select>
           )}
         </FormField>
       </div>

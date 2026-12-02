@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { HexLoader } from "@/components/brand/hex-loader";
 import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import {
   Table,
@@ -30,7 +31,7 @@ const FORMATS = ["BOOK", "MAGAZINE", "NEWSPAPER", "DVD", "AUDIOBOOK"] as const;
 const SORTS = ["TITLE", "NEWEST", "YEAR"] as const;
 const LANGUAGES = ["si", "ta", "en"] as const;
 
-/** Categories as a flat list with depth, for an indented <select>. */
+/** Categories as a flat list with depth, for an indented <Select>. */
 function flatten(nodes: CategoryNode[], depth = 0): { node: CategoryNode; depth: number }[] {
   return nodes.flatMap((node) => [{ node, depth }, ...flatten(node.children, depth + 1)]);
 }
@@ -84,7 +85,6 @@ export function CatalogList() {
 
   const categoryName = (node: CategoryNode) =>
     locale === "si" ? node.nameSi : locale === "ta" ? node.nameTa : node.nameEn;
-  const selectClass = "h-8 rounded-lg border bg-transparent px-2.5 text-sm";
 
   return (
     <div className="grid gap-4">
@@ -128,9 +128,8 @@ export function CatalogList() {
       </form>
 
       <div className="flex flex-wrap items-center gap-2">
-        <select
+        <Select
           aria-label={t("language")}
-          className={selectClass}
           value={language}
           onChange={(event) => update({ language: event.target.value })}
         >
@@ -140,10 +139,9 @@ export function CatalogList() {
               {t(`languages.${code}`)}
             </option>
           ))}
-        </select>
-        <select
+        </Select>
+        <Select
           aria-label={t("format")}
-          className={selectClass}
           value={format}
           onChange={(event) => update({ format: event.target.value })}
         >
@@ -153,10 +151,10 @@ export function CatalogList() {
               {t(`formats.${value}`)}
             </option>
           ))}
-        </select>
-        <select
+        </Select>
+        <Select
           aria-label={t("category")}
-          className={`${selectClass} max-w-64`}
+          className="max-w-64"
           value={category}
           onChange={(event) => update({ category: event.target.value })}
         >
@@ -168,10 +166,9 @@ export function CatalogList() {
               {categoryName(node)}
             </option>
           ))}
-        </select>
-        <select
+        </Select>
+        <Select
           aria-label={t("sort")}
-          className={selectClass}
           value={sort}
           onChange={(event) =>
             update({ sort: event.target.value === "TITLE" ? "" : event.target.value })
@@ -182,7 +179,7 @@ export function CatalogList() {
               {t(`sorts.${value}`)}
             </option>
           ))}
-        </select>
+        </Select>
         {(q || language || format || category) && (
           <Button
             variant="ghost"

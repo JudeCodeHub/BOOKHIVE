@@ -219,6 +219,25 @@
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
+  /* Finger-sized controls on touch screens (checklist step 387).
+     The design is dense on purpose — a 32px button suits the desk console, where staff work with
+     a mouse and a scanner all day. On a phone that same button is a small target, and the icon-xs
+     variant is only 24px, which is the bare WCAG 2.5.8 minimum and hard to hit for Mr. Fernando
+     (PRD §3). `pointer: coarse` matches a finger and not a mouse, so phones and tablets get a
+     comfortable 44px — Apple's and Android's guideline — and the console keeps its density.
+     min-height beats the height utilities, so no component needs changing. */
+  @media (pointer: coarse) {
+    [data-slot="button"],
+    [data-slot="input"],
+    [data-slot="select"],
+    [data-slot="tabs-trigger"] {
+      min-height: 2.75rem;
+    }
+    /* Icon-only buttons are square, so they need the width too */
+    [data-slot="button"]:not(:has(> :not(svg))) {
+      min-width: 2.75rem;
+    }
+  }
 }
 
 /* Faint honeycomb pattern (PRD §11 hexagon motif) for hero backgrounds: class="bg-honeycomb" */

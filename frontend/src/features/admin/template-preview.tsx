@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { HexLoader } from "@/components/brand/hex-loader";
 import { Badge } from "@/components/ui/badge";
+import { Select } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FormAlert } from "@/features/auth/auth-card";
@@ -57,8 +58,8 @@ export function TemplatePreview() {
       <div className="flex flex-wrap items-end gap-4">
         <label className="grid gap-1 text-sm">
           <span className="font-medium">{t("type")}</span>
-          <select
-            className="h-9 rounded-lg border bg-background px-2"
+          <Select
+            className="h-9"
             value={type}
             onChange={(event) => setType(event.target.value as TemplateType["type"])}
           >
@@ -68,7 +69,7 @@ export function TemplatePreview() {
                 {option.optional ? "" : ` (${t("alwaysSent")})`}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
         <Tabs value={lang} onValueChange={(next) => setLang(next as typeof lang)}>
           <TabsList aria-label={t("language")}>

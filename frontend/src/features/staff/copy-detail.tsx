@@ -11,6 +11,7 @@ import { z } from "zod";
 import { HexLoader } from "@/components/brand/hex-loader";
 import { FormField } from "@/components/forms/form-field";
 import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import { DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -112,7 +113,7 @@ export function CopyDetail({ copy, onChanged }: { copy: Copy; onChanged: () => v
     onError: fail,
   });
   const canWithdraw = !["ON_LOAN", "ON_HOLD_SHELF", "WITHDRAWN"].includes(copy.status);
-  const selectClass = "h-8 w-full rounded-lg border bg-transparent px-2.5 text-sm";
+  const selectClass = "w-full";
   const statusName = (status: HistoryLine["toStatus"]) => tCopies(`statuses.${status}`);
 
   return (
@@ -126,24 +127,24 @@ export function CopyDetail({ copy, onChanged }: { copy: Copy; onChanged: () => v
         <div className="grid gap-3 sm:grid-cols-2">
           <FormField label={tCopies("lendingType")}>
             {(field) => (
-              <select className={selectClass} {...field} {...form.register("lendingType")}>
+              <Select className={selectClass} {...field} {...form.register("lendingType")}>
                 {LENDING_TYPES.map((value) => (
                   <option key={value} value={value}>
                     {tCopies(`lendingTypes.${value}`)}
                   </option>
                 ))}
-              </select>
+              </Select>
             )}
           </FormField>
           <FormField label={tCopies("condition")}>
             {(field) => (
-              <select className={selectClass} {...field} {...form.register("condition")}>
+              <Select className={selectClass} {...field} {...form.register("condition")}>
                 {CONDITIONS.map((value) => (
                   <option key={value} value={value}>
                     {tCopies(`conditions.${value}`)}
                   </option>
                 ))}
-              </select>
+              </Select>
             )}
           </FormField>
           <FormField label={tCopies("shelf")} error={errors.shelfLocation?.message}>
@@ -154,13 +155,13 @@ export function CopyDetail({ copy, onChanged }: { copy: Copy; onChanged: () => v
           </FormField>
           <FormField label={tCopies("source")}>
             {(field) => (
-              <select className={selectClass} {...field} {...form.register("acquisitionSource")}>
+              <Select className={selectClass} {...field} {...form.register("acquisitionSource")}>
                 {SOURCES.map((value) => (
                   <option key={value} value={value}>
                     {tCopies(`sources.${value}`)}
                   </option>
                 ))}
-              </select>
+              </Select>
             )}
           </FormField>
           <FormField label={tCopies("price")} error={errors.price?.message}>
