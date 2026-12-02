@@ -211,7 +211,7 @@ export function CatalogList() {
           {books.data.totalElements === 0 ? (
             <p className="rounded-lg border p-6 text-center text-muted-foreground">{t("empty")}</p>
           ) : (
-            <Table>
+            <Table aria-label={t("title")}>
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-14">

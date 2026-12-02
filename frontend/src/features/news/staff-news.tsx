@@ -58,7 +58,7 @@ export function StaffNews() {
       )}
       {query.data && query.data.totalElements > 0 && (
         <>
-          <Table>
+          <Table aria-label={t("tableLabel")}>
             <TableHeader>
               <TableRow>
                 <TableHead>{t("post")}</TableHead>

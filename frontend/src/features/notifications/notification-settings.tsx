@@ -110,7 +110,7 @@ export function NotificationSettings() {
         save.mutate(draft);
       }}
     >
-      <Table>
+      <Table aria-label={t("tableLabel")}>
         <TableHeader>
           <TableRow>
             <TableHead>{t("message")}</TableHead>

@@ -996,7 +996,8 @@
     "errors": {
       "BARCODE_EXISTS": "Another copy already has this barcode.",
       "ONE_COPY_PER_BARCODE": "With your own barcode, add one copy at a time."
-    }
+    },
+    "tableLabel": "Copies of this book"
   },
   "CopyDetail": {
     "title": "Copy {barcode}",
@@ -1049,7 +1050,8 @@
       "FAILED": "Problem"
     },
     "onlyProblems": "Show only problems",
-    "imported": "Import finished: {created} new books, {copies} copies."
+    "imported": "Import finished: {created} new books, {copies} copies.",
+    "tableLabel": "Rows in the file"
   },
   "Donations": {
     "metaTitle": "Donations",
@@ -1084,7 +1086,8 @@
     "book": "Book",
     "status": "Status",
     "fromDonation": "From donation (optional)",
-    "fromDonationPlaceholder": "Type the donor's name…"
+    "fromDonationPlaceholder": "Type the donor's name…",
+    "copiesTableLabel": "Copies from this donation"
   },
   "SuggestionsQueue": {
     "metaTitle": "Suggestions",
@@ -1572,7 +1575,8 @@
       "MEMBERSHIP_APPROVED": "Decisions on your membership application",
       "CHECKOUT_RECEIPT": "Loan receipts (when you ask for one at the desk)",
       "PAYMENT_RECEIVED": "Payment receipts"
-    }
+    },
+    "tableLabel": "Notification channels"
   },
   "AdminTemplates": {
     "metaTitle": "Message templates",
@@ -1778,7 +1782,9 @@
       "REGISTERED": "Has a place",
       "WAITLISTED": "Waitlist #{position}",
       "ATTENDED": "Checked in {time}"
-    }
+    },
+    "tableLabel": "Events",
+    "registrationsTableLabel": "People registered"
   },
   "RichTextEditor": {
     "toolbar": "Formatting",
@@ -1887,7 +1893,8 @@
     "deleted": "Post deleted.",
     "tabDetails": "Text",
     "tabPicture": "Picture",
-    "pictureHint": "A landscape picture (JPG or PNG, up to 5 MB) works best. It’s shown in the news list and at the top of the post."
+    "pictureHint": "A landscape picture (JPG or PNG, up to 5 MB) works best. It’s shown in the news list and at the top of the post.",
+    "tableLabel": "News posts"
   },
   "Reviews": {
     "title": "Reviews",

@@ -52,10 +52,14 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   );
 }
 
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+function TableHead({ className, scope = "col", ...props }: React.ComponentProps<"th">) {
   return (
     <th
       data-slot="table-head"
+      // scope="col" tells a screen reader this cell heads its column, so reading a row announces
+      // "Barcode: BH-00123, Status: On loan" instead of bare values (checklist step 386).
+      // Overridable for a row header: <TableHead scope="row">.
+      scope={scope}
       className={cn(
         "h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0",
         className,

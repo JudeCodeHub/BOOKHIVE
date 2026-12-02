@@ -996,7 +996,8 @@
     "errors": {
       "BARCODE_EXISTS": "වෙනත් පිටපතකට දැනටමත් මෙම බාර්කෝඩය ඇත.",
       "ONE_COPY_PER_BARCODE": "ඔබේම බාර්කෝඩයක් සමඟ, වරකට එක් පිටපතක් එක් කරන්න."
-    }
+    },
+    "tableLabel": "මෙම පොතේ පිටපත්"
   },
   "CopyDetail": {
     "title": "පිටපත {barcode}",
@@ -1049,7 +1050,8 @@
       "FAILED": "ගැටලුව"
     },
     "onlyProblems": "ගැටලු පමණක් පෙන්වන්න",
-    "imported": "ආයාතය අවසන්: නව පොත් {created}, පිටපත් {copies}."
+    "imported": "ආයාතය අවසන්: නව පොත් {created}, පිටපත් {copies}.",
+    "tableLabel": "ගොනුවේ පේළි"
   },
   "Donations": {
     "metaTitle": "පරිත්‍යාග",
@@ -1084,7 +1086,8 @@
     "book": "පොත",
     "status": "තත්ත්වය",
     "fromDonation": "පරිත්‍යාගයෙන් (අත්‍යවශ්‍ය නොවේ)",
-    "fromDonationPlaceholder": "පරිත්‍යාගශීලියාගේ නම ටයිප් කරන්න…"
+    "fromDonationPlaceholder": "පරිත්‍යාගශීලියාගේ නම ටයිප් කරන්න…",
+    "copiesTableLabel": "මෙම පරිත්‍යාගයේ පිටපත්"
   },
   "SuggestionsQueue": {
     "metaTitle": "යෝජනා",
@@ -1572,7 +1575,8 @@
       "MEMBERSHIP_APPROVED": "ඔබගේ සාමාජිකත්ව අයදුම්පත පිළිබඳ තීරණ",
       "CHECKOUT_RECEIPT": "ණය රිසිට්පත් (කවුන්ටරයේදී ඉල්ලූ විට)",
       "PAYMENT_RECEIVED": "ගෙවීම් රිසිට්පත්"
-    }
+    },
+    "tableLabel": "දැනුම්දීම් නාලිකා"
   },
   "AdminTemplates": {
     "metaTitle": "පණිවිඩ සැකිලි",
@@ -1778,7 +1782,9 @@
       "REGISTERED": "ස්ථානයක් ඇත",
       "WAITLISTED": "පොරොත්තු #{position}",
       "ATTENDED": "{time} ට පැමිණියා"
-    }
+    },
+    "tableLabel": "වැඩසටහන්",
+    "registrationsTableLabel": "ලියාපදිංචි වූ අය"
   },
   "RichTextEditor": {
     "toolbar": "හැඩතල ගැන්වීම",
@@ -1887,7 +1893,8 @@
     "deleted": "පුවත මැකුවා.",
     "tabDetails": "පෙළ",
     "tabPicture": "පින්තූරය",
-    "pictureHint": "තිරස් පින්තූරයක් (JPG හෝ PNG, 5 MB දක්වා) වඩාත් සුදුසුය. එය පුවත් ලැයිස්තුවේ සහ පුවතේ මුදුනේ පෙන්වයි."
+    "pictureHint": "තිරස් පින්තූරයක් (JPG හෝ PNG, 5 MB දක්වා) වඩාත් සුදුසුය. එය පුවත් ලැයිස්තුවේ සහ පුවතේ මුදුනේ පෙන්වයි.",
+    "tableLabel": "පුවත් සටහන්"
   },
   "Reviews": {
     "title": "සමාලෝචන",

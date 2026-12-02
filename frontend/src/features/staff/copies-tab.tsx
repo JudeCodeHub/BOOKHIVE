@@ -139,7 +139,7 @@ export function CopiesTab({ bookId }: { bookId: string }) {
       {copies.length === 0 ? (
         <p className="rounded-lg border p-6 text-center text-muted-foreground">{t("empty")}</p>
       ) : (
-        <Table>
+        <Table aria-label={t("tableLabel")}>
           <TableHeader>
             <TableRow>
               <TableHead className="w-8">
