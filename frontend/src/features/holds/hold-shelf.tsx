@@ -101,7 +101,7 @@ export function HoldShelf() {
   return (
     <div className="grid gap-4">
       <p className="text-sm text-muted-foreground">{t("count", { count: data.totalElements })}</p>
-      <Table>
+      <Table aria-label={t("title")}>
         <TableHeader>
           <TableRow>
             <TableHead>{t("pickUpBy")}</TableHead>

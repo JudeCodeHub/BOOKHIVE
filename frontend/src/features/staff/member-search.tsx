@@ -94,7 +94,7 @@ export function MemberSearch() {
       )}
       {query.data && query.data.totalElements > 0 && (
         <>
-          <Table>
+          <Table aria-label={t("title")}>
             <TableHeader>
               <TableRow>
                 <TableHead>{t("memberNo")}</TableHead>

@@ -105,7 +105,7 @@ export function StaffLoans() {
           <p className="text-sm text-muted-foreground">
             {t("count", { count: data.totalElements })}
           </p>
-          <Table>
+          <Table aria-label={t("title")}>
             <TableHeader>
               <TableRow>
                 <TableHead>{t("book")}</TableHead>

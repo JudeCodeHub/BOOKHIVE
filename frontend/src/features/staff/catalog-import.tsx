@@ -176,7 +176,7 @@ export function CatalogImport() {
             )}
           </div>
 
-          <Table>
+          <Table aria-label={t("tableLabel")}>
             <TableHeader>
               <TableRow>
                 <TableHead className="w-16">{t("line")}</TableHead>

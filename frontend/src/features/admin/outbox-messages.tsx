@@ -136,7 +136,7 @@ export function OutboxMessages() {
       ) : (
         data && (
           <>
-            <Table>
+            <Table aria-label={t("title")}>
               <TableHeader>
                 <TableRow>
                   <TableHead>{t("message")}</TableHead>

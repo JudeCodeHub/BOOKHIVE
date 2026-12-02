@@ -111,7 +111,7 @@ export function StaffAccounts() {
         </Button>
       </div>
 
-      <Table>
+      <Table aria-label={t("title")}>
         <TableHeader>
           <TableRow>
             <TableHead>{t("person")}</TableHead>

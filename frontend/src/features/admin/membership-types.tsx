@@ -72,7 +72,7 @@ export function MembershipTypesAdmin() {
         {t("new")}
       </Button>
 
-      <Table>
+      <Table aria-label={t("title")}>
         <TableHeader>
           <TableRow>
             <TableHead>{t("code")}</TableHead>

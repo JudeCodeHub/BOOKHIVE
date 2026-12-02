@@ -102,7 +102,7 @@ export function DonationsList() {
       )}
       {query.data && query.data.totalElements > 0 && (
         <>
-          <Table>
+          <Table aria-label={t("title")}>
             <TableHeader>
               <TableRow>
                 <TableHead>{t("donor")}</TableHead>
@@ -276,7 +276,7 @@ export function DonationPage() {
       {copies.length === 0 ? (
         <p className="rounded-lg border p-6 text-sm text-muted-foreground">{t("noCopies")}</p>
       ) : (
-        <Table>
+        <Table aria-label={t("copiesTableLabel")}>
           <TableHeader>
             <TableRow>
               <TableHead>{t("barcode")}</TableHead>

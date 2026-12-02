@@ -60,7 +60,7 @@ export function StaffEvents() {
       )}
       {query.data && query.data.totalElements > 0 && (
         <>
-          <Table>
+          <Table aria-label={t("tableLabel")}>
             <TableHeader>
               <TableRow>
                 <TableHead>{t("event")}</TableHead>

@@ -71,7 +71,7 @@ export function ApplicationsQueue() {
 
   return (
     <div className="grid gap-4">
-      <Table>
+      <Table aria-label={t("title")}>
         <TableHeader>
           <TableRow>
             <TableHead>{t("name")}</TableHead>

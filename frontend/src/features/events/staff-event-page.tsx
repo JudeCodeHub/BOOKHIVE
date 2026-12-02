@@ -274,7 +274,7 @@ function Attendees({ event }: { event: StaffEvent }) {
           {t("nobodyYet")}
         </p>
       ) : (
-        <Table>
+        <Table aria-label={t("registrationsTableLabel")}>
           <TableHeader>
             <TableRow>
               <TableHead>{t("member")}</TableHead>
