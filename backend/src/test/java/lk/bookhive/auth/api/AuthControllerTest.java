@@ -71,7 +71,11 @@ class AuthControllerTest {
     assertThat(passwordEncoder.matches("reading-is-fun", saved.getPasswordHash())).isTrue();
 
     EmailMessage email = emails.lastTo("nimali@mail.lk").orElseThrow();
-    assertThat(email.subject()).isEqualTo("Verify your BookHive email");
+    // Registered with preferredLanguage "si", so the whole email is Sinhala, subject included
+    // (email_si.properties: email.email-verification.subject), not just the link below.
+    assertThat(email.subject())
+        .isEqualTo(
+            "\u0d94\u0db6\u0d9c\u0dda \u0d8a\u0db8\u0dda\u0dbd\u0dca \u0dbd\u0dd2\u0db4\u0dd2\u0db1\u0dba \u0dad\u0dc4\u0dc0\u0dd4\u0dbb\u0dd4 \u0d9a\u0dbb\u0db1\u0dca\u0db1");
     // Link opens the website in the user's language
     assertThat(email.text()).contains("http://localhost:3000/si/verify-email?token=");
   }

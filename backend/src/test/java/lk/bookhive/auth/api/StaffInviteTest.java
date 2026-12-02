@@ -51,12 +51,17 @@ class StaffInviteTest {
 
     invite(admin, "kumari@library.lk", "LIBRARIAN")
         .andExpect(status().isCreated())
-        .andExpect(jsonPath("$.roles[0]").value("LIBRARIAN"))
+        .andExpect(jsonPath("$.role").value("LIBRARIAN"))
         .andExpect(jsonPath("$.status").value("PENDING_VERIFICATION"));
 
     // Can't log in before accepting: nobody knows the placeholder password
     String email = emails.lastTo("kumari@library.lk").orElseThrow().text();
-    assertThat(email).contains("as a librarian", "http://localhost:3000/si/accept-invite?token=");
+    // Sinhala, like the /si/ link:
+    // "\u0db4\u0dd4\u0dc3\u0dca\u0dad\u0d9a\u0dcf\u0dbd\u0dba\u0dcf\u0db0\u0dd2\u0db4\u0dad\u0dd2\u0dc0\u0dbb\u0dba\u0dd9\u0d9a\u0dd4" is email.role.LIBRARIAN in email_si.properties
+    assertThat(email)
+        .contains(
+            "\u0db4\u0dd4\u0dc3\u0dca\u0dad\u0d9a\u0dcf\u0dbd\u0dba\u0dcf\u0db0\u0dd2\u0db4\u0dad\u0dd2\u0dc0\u0dbb\u0dba\u0dd9\u0d9a\u0dd4",
+            "http://localhost:3000/si/accept-invite?token=");
     Matcher token = INVITE_TOKEN.matcher(email);
     assertThat(token.find()).isTrue();
 

@@ -1,5 +1,7 @@
 package lk.bookhive;
 
+import lk.bookhive.notification.service.OutboxDispatcher;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.context.annotation.Bean;
@@ -34,7 +36,7 @@ public class TestcontainersConfiguration {
 
   @Bean
   @Primary
-  RecordingEmailSender recordingEmailSender() {
-    return new RecordingEmailSender();
+  RecordingEmailSender recordingEmailSender(ObjectProvider<OutboxDispatcher> dispatcher) {
+    return new RecordingEmailSender(dispatcher);
   }
 }
