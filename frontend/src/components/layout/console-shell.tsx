@@ -4,6 +4,7 @@ import { LogoMark } from "@/components/brand/logo";
 import { AccountMenu } from "@/components/layout/account-menu";
 import { NotificationBell } from "@/components/layout/notification-bell";
 import { SidebarNav, type NavItem } from "@/components/layout/sidebar-nav";
+import { SkipToContent } from "@/components/layout/skip-to-content";
 import { TextSizeToggle } from "@/components/theme/text-size-toggle";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 
@@ -30,6 +31,7 @@ export function ConsoleShell({
 }) {
   return (
     <div className="flex min-h-full flex-1 flex-col">
+      <SkipToContent />
       <header className="flex h-12 items-center gap-4 bg-secondary px-4 text-secondary-foreground">
         <Link href={homeHref} className="flex shrink-0 items-center gap-2 rounded-md">
           <LogoMark className="size-6" />
@@ -51,7 +53,7 @@ export function ConsoleShell({
         <aside className="border-b bg-sidebar p-2 md:w-48 md:shrink-0 md:border-r md:border-b-0">
           <SidebarNav items={nav} label={navLabel} dense />
         </aside>
-        <main id="main" className="min-w-0 flex-1 p-4">
+        <main id="main" tabIndex={-1} className="min-w-0 flex-1 p-4">
           {children}
         </main>
       </div>

@@ -7,7 +7,11 @@ export default function NotFound() {
   const t = useTranslations("NotFound");
 
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center"
+    >
       <LogoMark className="size-14" />
       <p className="font-heading text-5xl font-semibold text-primary">404</p>
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
