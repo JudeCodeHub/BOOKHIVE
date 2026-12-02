@@ -209,6 +209,16 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+  /* One visible focus ring for everything the keyboard can reach (checklist step 385).
+     The components in ui/ style their own focus, and their utility classes win over this; this
+     is the safety net for plain links, <summary>, native checkboxes and selects, and one-off
+     buttons, which otherwise showed only the browser's own outline — nearly invisible on the
+     dark console bar and the amber active sidebar link. --ring is the colour step 384 tuned
+     to 3:1 against the background, in both light and dark mode. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 }
 
 /* Faint honeycomb pattern (PRD §11 hexagon motif) for hero backgrounds: class="bg-honeycomb" */

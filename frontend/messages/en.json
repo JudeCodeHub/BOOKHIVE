@@ -57,7 +57,8 @@
   },
   "Common": {
     "loading": "Loading",
-    "required": "(required)"
+    "required": "(required)",
+    "skipToContent": "Skip to content"
   },
   "FileUpload": {
     "choose": "Tap to choose a file",

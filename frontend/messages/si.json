@@ -57,7 +57,8 @@
   },
   "Common": {
     "loading": "පූරණය වෙමින්",
-    "required": "(අනිවාර්යයි)"
+    "required": "(අනිවාර්යයි)",
+    "skipToContent": "අන්තර්ගතයට පනින්න"
   },
   "FileUpload": {
     "choose": "ගොනුවක් තේරීමට තට්ටු කරන්න",
