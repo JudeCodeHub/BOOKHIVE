@@ -2582,5 +2582,11 @@
       "large": "Big text",
       "larger": "Biggest text"
     }
+  },
+  "Offline": {
+    "title": "You're offline",
+    "description": "BookHive needs a connection to show the catalog and your account. Check your mobile data or Wi-Fi and try again.",
+    "retry": "Try again",
+    "cardHint": "Your library card number is on the card in your wallet, and staff at the desk can look you up without it."
   }
 }

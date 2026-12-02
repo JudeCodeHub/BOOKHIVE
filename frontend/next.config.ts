@@ -14,6 +14,21 @@ const nextConfig: NextConfig = {
       validationLevel: "manual-warning",
     },
   },
+  // The service worker is the one file that must never be cached: a stale copy would keep
+  // serving an old offline page long after a deploy. The explicit Content-Type matters because
+  // a browser refuses to register a worker served as anything but JavaScript.
+  // (Site-wide security headers — CSP, HSTS, X-Frame-Options — are checklist step 392.)
+  async headers() {
+    return [
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+        ],
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
