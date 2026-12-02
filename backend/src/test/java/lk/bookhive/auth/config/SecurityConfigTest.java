@@ -1,5 +1,6 @@
 package lk.bookhive.auth.config;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -16,11 +17,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpHeaders;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultMatcher;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 /**
- * The URL rules with real tokens. None of these endpoints exist yet, so "allowed" shows up as 404
- * (security let it through, then no controller matched) and "blocked" as 401/403.
+ * The URL rules with real tokens. What's under test is the rule, not the handler, so "allowed" is
+ * asserted as {@link #passedSecurity()} — any status but 401/403 — and "blocked" as 401/403.
+ *
+ * <p>These used to assert 404, from when no controller existed behind any of these paths. The
+ * controllers were written since, so an allowed request now answers 200, or 400 for a path variable
+ * that isn't a UUID; neither says anything about the URL rule.
  */
 @IntegrationTest
 @AutoConfigureMockMvc
@@ -36,8 +42,8 @@ class SecurityConfigTest {
 
   @Test
   void publicCatalogNeedsNoLogin() throws Exception {
-    mvc.perform(get("/api/v1/books/123")).andExpect(status().isNotFound());
-    mvc.perform(get("/api/v1/auth/anything")).andExpect(status().isNotFound());
+    mvc.perform(get("/api/v1/books/123")).andExpect(passedSecurity());
+    mvc.perform(get("/api/v1/auth/anything")).andExpect(passedSecurity());
   }
 
   @Test
@@ -58,7 +64,7 @@ class SecurityConfigTest {
 
   @Test
   void anyLoggedInUserReachesMemberEndpoints() throws Exception {
-    mvc.perform(as(get("/api/v1/me/loans"), Role.MEMBER)).andExpect(status().isNotFound());
+    mvc.perform(as(get("/api/v1/me/loans"), Role.MEMBER)).andExpect(passedSecurity());
   }
 
   @Test
@@ -70,15 +76,15 @@ class SecurityConfigTest {
 
   @Test
   void librarianUsesStaffButNotAdminEndpoints() throws Exception {
-    mvc.perform(as(get("/api/v1/staff/loans"), Role.LIBRARIAN)).andExpect(status().isNotFound());
+    mvc.perform(as(get("/api/v1/staff/loans"), Role.LIBRARIAN)).andExpect(passedSecurity());
     mvc.perform(as(get("/api/v1/admin/settings"), Role.LIBRARIAN))
         .andExpect(status().isForbidden());
   }
 
   @Test
   void adminIsAlsoALibrarian() throws Exception {
-    mvc.perform(as(get("/api/v1/staff/loans"), Role.ADMIN)).andExpect(status().isNotFound());
-    mvc.perform(as(get("/api/v1/admin/settings"), Role.ADMIN)).andExpect(status().isNotFound());
+    mvc.perform(as(get("/api/v1/staff/loans"), Role.ADMIN)).andExpect(passedSecurity());
+    mvc.perform(as(get("/api/v1/admin/settings"), Role.ADMIN)).andExpect(passedSecurity());
   }
 
   @Test
@@ -106,6 +112,19 @@ class SecurityConfigTest {
                 .header(HttpHeaders.ORIGIN, "https://evil.example")
                 .header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "GET"))
         .andExpect(status().isForbidden());
+  }
+
+  /**
+   * Security let the request through to a handler: it came back as something other than "log in"
+   * (401) or "not allowed" (403). What the handler then answered is that endpoint's own test.
+   */
+  private static ResultMatcher passedSecurity() {
+    return result -> {
+      int status = result.getResponse().getStatus();
+      assertThat(status)
+          .as("expected the URL rule to allow this request, but security answered %d", status)
+          .isNotIn(401, 403);
+    };
   }
 
   private MockHttpServletRequestBuilder as(MockHttpServletRequestBuilder request, Role role) {
