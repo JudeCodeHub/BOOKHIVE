@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
 import { FormAlert } from "@/features/auth/auth-card";
 import { useErrorMessage } from "@/features/auth/errors";
 import { Pager } from "@/features/staff/pager";
@@ -29,7 +30,7 @@ type CategoryNode = Schema<"CategoryTreeResponse">;
 
 export const STOCKTAKE_KEY = ["staff", "stocktakes"] as const;
 
-/** Categories as a flat list with depth, for an indented <select>. */
+/** Categories as a flat list with depth, for an indented <Select>. */
 function flatten(nodes: CategoryNode[], depth = 0): { node: CategoryNode; depth: number }[] {
   return nodes.flatMap((node) => [{ node, depth }, ...flatten(node.children, depth + 1)]);
 }
@@ -217,12 +218,7 @@ function StartForm({ onDone }: { onDone: () => void }) {
       </div>
       <div className="grid gap-1.5">
         <Label htmlFor="st-category">{t("category")}</Label>
-        <select
-          id="st-category"
-          className="h-8 rounded-lg border bg-transparent px-2.5 text-sm"
-          value={categoryId}
-          onChange={(e) => setCategoryId(e.target.value)}
-        >
+        <Select id="st-category" value={categoryId} onChange={(e) => setCategoryId(e.target.value)}>
           <option value="">{t("anyCategory")}</option>
           {flatten(categories.data ?? []).map(({ node, depth }) => (
             <option key={node.id} value={node.id}>
@@ -231,7 +227,7 @@ function StartForm({ onDone }: { onDone: () => void }) {
               {label(node)}
             </option>
           ))}
-        </select>
+        </Select>
         <p className="text-xs text-muted-foreground">{t("categoryHint")}</p>
       </div>
       <DialogFooter>

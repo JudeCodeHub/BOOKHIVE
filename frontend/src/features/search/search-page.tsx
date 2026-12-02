@@ -15,6 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Select } from "@/components/ui/select";
 import { FormAlert } from "@/features/auth/auth-card";
 import { useAuthErrorMessage } from "@/features/auth/errors";
 import { BookCard } from "@/features/catalog/book-card";
@@ -115,8 +116,7 @@ export function SearchPage() {
           </Button>
           <label className="flex items-center gap-2 text-sm">
             <span className="sr-only sm:not-sr-only">{t("sort")}</span>
-            <select
-              className="h-8 rounded-lg border bg-transparent px-2 text-sm"
+            <Select
               value={state.sort}
               onChange={(event) => update({ sort: event.target.value as SearchState["sort"] })}
             >
@@ -125,7 +125,7 @@ export function SearchPage() {
                   {t(`sorts.${sort}`)}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
           <div role="group" aria-label={t("view")} className="flex rounded-lg border p-0.5">
             {(["grid", "list"] as const).map((view) => (

@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { HexLoader } from "@/components/brand/hex-loader";
 import { Pagination } from "@/components/layout/pagination";
+import { Select } from "@/components/ui/select";
 import { FormAlert } from "@/features/auth/auth-card";
 import { useAuthErrorMessage } from "@/features/auth/errors";
 import { BookCard } from "@/features/catalog/book-card";
@@ -70,17 +71,13 @@ export function BookResults({ filter }: { filter: { category: string } | { autho
         </p>
         <label className="flex items-center gap-2 text-sm">
           {tSearch("sort")}
-          <select
-            className="h-8 rounded-lg border bg-transparent px-2 text-sm"
-            value={sort}
-            onChange={(event) => go({ sort: event.target.value as Sort })}
-          >
+          <Select value={sort} onChange={(event) => go({ sort: event.target.value as Sort })}>
             {SORTS.map((value) => (
               <option key={value} value={value}>
                 {tSearch(`sorts.${value}`)}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
       </div>
       {results.totalElements === 0 ? (

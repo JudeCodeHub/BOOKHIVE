@@ -13,6 +13,7 @@ import { CategoryTreePicker } from "@/components/forms/category-tree-picker";
 import { EntityCombobox, type EntityChoice } from "@/components/forms/entity-combobox";
 import { FormField } from "@/components/forms/form-field";
 import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { FormAlert } from "@/features/auth/auth-card";
@@ -225,8 +226,6 @@ export function BookForm({
     }
   });
 
-  const selectClass = "h-8 rounded-lg border bg-transparent px-2.5 text-sm";
-
   return (
     <form onSubmit={onSubmit} noValidate className="grid max-w-3xl gap-6">
       {formError && <FormAlert>{formError}</FormAlert>}
@@ -324,9 +323,8 @@ export function BookForm({
                   placeholder={t("authorPlaceholder")}
                 />
               </div>
-              <select
+              <Select
                 aria-label={`${t("role")} ${index + 1}`}
-                className={selectClass}
                 value={contributor.role}
                 onChange={(event) =>
                   setContributors((list) =>
@@ -341,7 +339,7 @@ export function BookForm({
                     {t(`roles.${role}`)}
                   </option>
                 ))}
-              </select>
+              </Select>
               <Button
                 type="button"
                 variant="ghost"
@@ -443,13 +441,13 @@ export function BookForm({
           </datalist>
           <FormField label={t("format")}>
             {(field) => (
-              <select className={selectClass} {...field} {...form.register("format")}>
+              <Select {...field} {...form.register("format")}>
                 {FORMATS.map((format) => (
                   <option key={format} value={format}>
                     {tCatalog(`formats.${format}`)}
                   </option>
                 ))}
-              </select>
+              </Select>
             )}
           </FormField>
           <FormField

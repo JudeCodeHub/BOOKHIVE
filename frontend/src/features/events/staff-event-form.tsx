@@ -10,6 +10,7 @@ import { z } from "zod";
 import { FormField } from "@/components/forms/form-field";
 import { RichTextEditor } from "@/components/forms/rich-text-editor";
 import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { FormAlert } from "@/features/auth/auth-card";
 import { useAuthErrorMessage, useFieldErrors } from "@/features/auth/errors";
@@ -160,17 +161,13 @@ export function StaffEventForm({ event }: { event?: StaffEvent }) {
           </FormField>
           <FormField label={t("audience")} error={errors.audience?.message}>
             {(field) => (
-              <select
-                className="h-8 rounded-lg border bg-transparent px-2.5 text-sm"
-                {...field}
-                {...form.register("audience")}
-              >
+              <Select {...field} {...form.register("audience")}>
                 {AUDIENCES.map((a) => (
                   <option key={a} value={a}>
                     {tAudience(a)}
                   </option>
                 ))}
-              </select>
+              </Select>
             )}
           </FormField>
         </div>

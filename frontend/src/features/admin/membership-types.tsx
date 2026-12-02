@@ -11,6 +11,7 @@ import { z } from "zod";
 import { HexLoader } from "@/components/brand/hex-loader";
 import { FormField } from "@/components/forms/form-field";
 import { Badge } from "@/components/ui/badge";
+import { Select } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -323,17 +324,13 @@ function TypeForm({ type, onDone }: { type: MembershipType | null; onDone: () =>
         </FormField>
         <FormField label={t("document")} error={errors.requiredDocument?.message}>
           {(field) => (
-            <select
-              className="h-8 rounded-lg border bg-transparent px-2.5 text-sm"
-              {...field}
-              {...form.register("requiredDocument")}
-            >
+            <Select {...field} {...form.register("requiredDocument")}>
               {DOCUMENTS.map((document) => (
                 <option key={document} value={document}>
                   {t(`documents.${document}`)}
                 </option>
               ))}
-            </select>
+            </Select>
           )}
         </FormField>
       </div>

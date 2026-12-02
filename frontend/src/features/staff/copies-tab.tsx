@@ -11,6 +11,7 @@ import { z } from "zod";
 import { HexLoader } from "@/components/brand/hex-loader";
 import { FormField } from "@/components/forms/form-field";
 import { Badge } from "@/components/ui/badge";
+import { Select } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -276,7 +277,7 @@ function AddCopiesForm({ bookId, onDone }: { bookId: string; onDone: () => void 
   });
   const { errors, isSubmitting } = form.formState;
   const ownBarcode = useWatch({ control: form.control, name: "barcode" }).trim() !== "";
-  const selectClass = "h-8 w-full rounded-lg border bg-transparent px-2.5 text-sm";
+  const selectClass = "w-full";
 
   const applyFieldErrors = useFieldErrors();
   const onSubmit = form.handleSubmit(async (values) => {
@@ -349,24 +350,24 @@ function AddCopiesForm({ bookId, onDone }: { bookId: string; onDone: () => void 
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label={t("lendingType")}>
           {(field) => (
-            <select className={selectClass} {...field} {...form.register("lendingType")}>
+            <Select className={selectClass} {...field} {...form.register("lendingType")}>
               {LENDING_TYPES.map((value) => (
                 <option key={value} value={value}>
                   {t(`lendingTypes.${value}`)}
                 </option>
               ))}
-            </select>
+            </Select>
           )}
         </FormField>
         <FormField label={t("condition")}>
           {(field) => (
-            <select className={selectClass} {...field} {...form.register("condition")}>
+            <Select className={selectClass} {...field} {...form.register("condition")}>
               {CONDITIONS.map((value) => (
                 <option key={value} value={value}>
                   {t(`conditions.${value}`)}
                 </option>
               ))}
-            </select>
+            </Select>
           )}
         </FormField>
         <FormField label={t("shelf")} error={errors.shelfLocation?.message}>
@@ -377,13 +378,13 @@ function AddCopiesForm({ bookId, onDone }: { bookId: string; onDone: () => void 
         </FormField>
         <FormField label={t("source")}>
           {(field) => (
-            <select className={selectClass} {...field} {...form.register("acquisitionSource")}>
+            <Select className={selectClass} {...field} {...form.register("acquisitionSource")}>
               {SOURCES.map((value) => (
                 <option key={value} value={value}>
                   {t(`sources.${value}`)}
                 </option>
               ))}
-            </select>
+            </Select>
           )}
         </FormField>
         <FormField label={t("price")} error={errors.price?.message}>

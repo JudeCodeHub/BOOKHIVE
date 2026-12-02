@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { HexLoader } from "@/components/brand/hex-loader";
 import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -89,7 +90,7 @@ export function AuditLog() {
     return t.has(`areas.${key}` as never) ? t(`areas.${key}` as never) : key;
   };
   const areas = [...new Set((actions.data ?? []).map((a) => a.split(".")[0]))];
-  const selectClass = "h-8 w-full rounded-lg border bg-transparent px-2.5 text-sm";
+  const selectClass = "w-full";
   // A person filtered by clicking a row may not be staff (e.g. a member): show their name
   const filteredPerson = entries.data?.content.find((e) => e.actorId === filters.actorId);
 
@@ -98,7 +99,7 @@ export function AuditLog() {
       <div className="grid gap-3 rounded-lg border bg-card p-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="grid gap-1.5">
           <Label htmlFor="audit-action">{t("action")}</Label>
-          <select
+          <Select
             id="audit-action"
             className={selectClass}
             value={filters.action}
@@ -117,11 +118,11 @@ export function AuditLog() {
                   ))}
               </optgroup>
             ))}
-          </select>
+          </Select>
         </div>
         <div className="grid gap-1.5">
           <Label htmlFor="audit-person">{t("person")}</Label>
-          <select
+          <Select
             id="audit-person"
             className={selectClass}
             value={filters.actorId}
@@ -138,7 +139,7 @@ export function AuditLog() {
                 {s.fullName}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
         <div className="grid gap-1.5">
           <Label htmlFor="audit-from">{t("from")}</Label>
