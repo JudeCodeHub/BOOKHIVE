@@ -1,8 +1,11 @@
 package lk.bookhive.community.service;
 
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import lk.bookhive.auth.domain.User;
 import lk.bookhive.auth.service.AuthService;
 import lk.bookhive.catalog.service.LendingCatalogService;
 import lk.bookhive.circulation.service.LoanLookupService;
@@ -15,6 +18,7 @@ import lk.bookhive.community.domain.Review;
 import lk.bookhive.community.domain.ReviewStatus;
 import lk.bookhive.community.repository.ReviewRepository;
 import lk.bookhive.member.service.BorrowerService;
+import lk.bookhive.member.service.BorrowerService.Borrower;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -77,10 +81,15 @@ public class ReviewService {
   /** A book's approved reviews, newest first. */
   @Transactional(readOnly = true)
   public Page<ReviewView> approved(UUID bookId, int page, int size) {
-    return reviews
-        .findByBookIdAndStatusOrderByCreatedAtDesc(
-            bookId, ReviewStatus.APPROVED, PageRequest.of(page, size))
-        .map(review -> new ReviewView(review, publicName(review.getMemberId()), null));
+    Page<Review> found =
+        reviews.findByBookIdAndStatusOrderByCreatedAtDesc(
+            bookId, ReviewStatus.APPROVED, PageRequest.of(page, size));
+    // Names for the whole page in two queries. This is the public book page, so it used to run
+    // two extra queries for every review shown (checklist step 390).
+    Map<UUID, String> names =
+        namesOf(found.getContent().stream().map(Review::getMemberId).toList());
+    return found.map(
+        review -> new ReviewView(review, shorten(names.get(review.getMemberId())), null));
   }
 
   @Transactional(readOnly = true)
@@ -139,14 +148,20 @@ public class ReviewService {
   /** The moderation queue: oldest first, with the book title and the reviewer's name. */
   @Transactional(readOnly = true)
   public Page<ReviewView> pending(int page, int size) {
-    return reviews
-        .findByStatusOrderByUpdatedAtAsc(ReviewStatus.PENDING, PageRequest.of(page, size))
-        .map(
-            review ->
-                new ReviewView(
-                    review,
-                    fullName(review.getMemberId()),
-                    catalog.holdableTitle(review.getBookId()).map(t -> t.title()).orElse("")));
+    Page<Review> found =
+        reviews.findByStatusOrderByUpdatedAtAsc(ReviewStatus.PENDING, PageRequest.of(page, size));
+    // Three queries for the page. holdableTitle() counts a book's copies, which this queue never
+    // shows, so calling it per row cost several queries a row (checklist step 390).
+    Map<UUID, String> names =
+        namesOf(found.getContent().stream().map(Review::getMemberId).toList());
+    Map<UUID, String> titles =
+        catalog.titlesOf(found.getContent().stream().map(Review::getBookId).toList());
+    return found.map(
+        review ->
+            new ReviewView(
+                review,
+                names.get(review.getMemberId()),
+                titles.getOrDefault(review.getBookId(), "")));
   }
 
   @Transactional
@@ -165,21 +180,33 @@ public class ReviewService {
     return review;
   }
 
+  /** Fallback when a reviewer's member or account row has gone. */
+  private static final String UNKNOWN_READER = "A reader";
+
+  /**
+   * Full names for a page of reviewers, keyed by member id: one query for the members, one for
+   * their accounts (checklist step 390). Looking each one up in turn was an N+1.
+   */
+  private Map<UUID, String> namesOf(Collection<UUID> memberIds) {
+    Map<UUID, Borrower> members = borrowers.byIds(memberIds);
+    Map<UUID, User> users =
+        authService.findUsers(members.values().stream().map(Borrower::userId).toList());
+    Map<UUID, String> names = new HashMap<>();
+    for (Map.Entry<UUID, Borrower> entry : members.entrySet()) {
+      User user = users.get(entry.getValue().userId());
+      names.put(entry.getKey(), user == null ? UNKNOWN_READER : user.getFullName());
+    }
+    return names;
+  }
+
   /** "Nimali Perera" -> "Nimali P.": enough to recognise a review, not to find the person. */
-  private String publicName(UUID memberId) {
-    String full = fullName(memberId);
+  private static String shorten(String fullName) {
+    String full = fullName == null ? UNKNOWN_READER : fullName;
     String[] parts = full.strip().split("\\s+");
     if (parts.length < 2) {
       return parts[0];
     }
     return parts[0] + " " + parts[parts.length - 1].charAt(0) + ".";
-  }
-
-  private String fullName(UUID memberId) {
-    return borrowers
-        .byId(memberId)
-        .map(b -> authService.getProfile(b.userId()).getFullName())
-        .orElse("A reader");
   }
 
   private Review require(UUID id) {

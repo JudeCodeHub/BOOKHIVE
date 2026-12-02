@@ -5,6 +5,13 @@ spring:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/bookhive}
     username: ${DB_USERNAME:bookhive}
     password: ${DB_PASSWORD:bookhive}
+  jpa:
+    properties:
+      hibernate:
+        session_factory:
+          # Counts the SQL statements of each request and warns when one looks like an N+1
+          # (checklist step 390). Dev only; see QueryCountFilter for how to read it.
+          statement_inspector: lk.bookhive.common.observability.QueryCounter
 
 bookhive:
   auth:

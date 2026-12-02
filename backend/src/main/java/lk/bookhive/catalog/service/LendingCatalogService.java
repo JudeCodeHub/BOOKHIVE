@@ -80,6 +80,19 @@ public class LendingCatalogService {
   }
 
   /**
+   * Just the titles of several books, keyed by book id (checklist step 390).
+   *
+   * <p>For lists that show a title and nothing else, like the review moderation queue. {@link
+   * #holdableTitle} counts copies per book, so calling it once per row costs several queries a row;
+   * this is one query for the whole page.
+   */
+  @Transactional(readOnly = true)
+  public Map<UUID, String> titlesOf(Collection<UUID> bookIds) {
+    return books.findAllById(bookIds).stream()
+        .collect(Collectors.toMap(Book::getId, Book::getTitle));
+  }
+
+  /**
    * A copy as circulation sees it.
    *
    * @param sections the library sections of the book's categories (ADULT, CHILDREN...); a book with
@@ -114,7 +127,9 @@ public class LendingCatalogService {
   /** Several copies at once (loan lists), by id. Unknown ids are left out. */
   @Transactional(readOnly = true)
   public Map<UUID, LendableCopy> byIds(Collection<UUID> copyIds) {
-    return copies.findAllById(copyIds).stream()
+    // findByIdIn, not findAllById: it fetches each copy's book and categories in the same query,
+    // which lendable() below needs for the title and section (checklist step 390).
+    return copies.findByIdIn(copyIds).stream()
         .map(LendingCatalogService::lendable)
         .collect(Collectors.toMap(LendableCopy::copyId, Function.identity()));
   }

@@ -46,6 +46,16 @@ public interface CopyRepository extends JpaRepository<Copy, UUID> {
   @EntityGraph(attributePaths = "book")
   List<Copy> findByIdInOrderByBarcode(List<UUID> ids);
 
+  /**
+   * Copies with their book <em>and</em> the book's categories, in one query (checklist step 390).
+   *
+   * <p>For the lists that show many copies at once — loans, the hold shelf, overdue accrual.
+   * Loading them with findAllById left book and categories lazy, so building each row fetched them
+   * one copy at a time: a page of twenty loans ran about twenty extra queries.
+   */
+  @EntityGraph(attributePaths = {"book", "book.categories"})
+  List<Copy> findByIdIn(Collection<UUID> ids);
+
   /** One row of the availability count: how many copies have this status and lending type. */
   interface StatusCount {
     CopyStatus getStatus();
