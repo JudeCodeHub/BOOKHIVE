@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { FinesSummaryBanner } from "@/features/fines/fines-summary-banner";
 import { ReadyForPickupBanner } from "@/features/holds/ready-banner";
 
 export default function AccountDashboard() {
@@ -11,6 +12,7 @@ export default function AccountDashboard() {
         <p className="mt-2 text-muted-foreground">{t("description")}</p>
       </div>
       <ReadyForPickupBanner />
+      <FinesSummaryBanner />
     </div>
   );
 }

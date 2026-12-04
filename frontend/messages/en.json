@@ -1529,6 +1529,12 @@
     "hint": "Bring your library card to the desk. If you don't collect it in time, it goes to the next person in line.",
     "seeHolds": "See my holds"
   },
+  "FinesSummaryBanner": {
+    "title": "You owe",
+    "creditTitle": "The library owes you",
+    "blockedNote": "Borrowing is paused until this is paid.",
+    "seeFines": "See fines"
+  },
   "HoldShelf": {
     "metaTitle": "Hold shelf",
     "title": "Hold shelf",
