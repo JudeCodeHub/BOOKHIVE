@@ -1269,6 +1269,8 @@
     "readyToBorrow": "Can borrow {count, plural, one {# more book} other {# more books}}.",
     "atLimit": "At the loan limit: no more books today.",
     "overridable": "an admin may override",
+    "owesFine": "Owes {amount} in unpaid fines.",
+    "takeCash": "Take cash",
     "problems": {
       "MEMBER_NOT_ACTIVE": "Membership isn't active (pending, suspended or rejected).",
       "MEMBERSHIP_EXPIRED": "Membership has expired: renew it first.",

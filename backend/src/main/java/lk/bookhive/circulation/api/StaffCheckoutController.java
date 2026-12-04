@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
@@ -78,6 +79,10 @@ public class StaffCheckoutController {
     }
   }
 
+  /**
+   * @param owed open fines right now; shown at the desk even below the blocking threshold, with a
+   *     "take cash" shortcut, so staff can clear a small balance before it grows (step 296)
+   */
   public record MemberCardSummary(
       UUID memberId,
       String memberNo,
@@ -87,7 +92,8 @@ public class StaffCheckoutController {
       int itemsOut,
       int maxItems,
       int loanDays,
-      List<ProblemSummary> problems) {
+      List<ProblemSummary> problems,
+      BigDecimal owed) {
 
     static MemberCardSummary from(MemberSummary m) {
       return new MemberCardSummary(
@@ -99,7 +105,8 @@ public class StaffCheckoutController {
           m.itemsOut(),
           m.borrower().maxItems(),
           m.borrower().loanDays(),
-          ProblemSummary.from(m.problems()));
+          ProblemSummary.from(m.problems()),
+          m.owed().amount());
     }
   }
 

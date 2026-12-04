@@ -22,6 +22,7 @@ import lk.bookhive.circulation.event.LoanCreated;
 import lk.bookhive.circulation.repository.LoanRepository;
 import lk.bookhive.circulation.service.EligibilityChecker.Problem;
 import lk.bookhive.common.audit.AuditService;
+import lk.bookhive.common.domain.Money;
 import lk.bookhive.common.exception.BusinessRuleException;
 import lk.bookhive.common.exception.FieldValidationException;
 import lk.bookhive.common.exception.NotFoundException;
@@ -93,7 +94,7 @@ public class CheckoutService {
 
   /** The member at the desk: who they are and where they stand. */
   public record MemberSummary(
-      Borrower borrower, String fullName, int itemsOut, List<Problem> problems) {}
+      Borrower borrower, String fullName, int itemsOut, List<Problem> problems, Money owed) {}
 
   /**
    * One scanned item.
@@ -267,7 +268,10 @@ public class CheckoutService {
             .filter(p -> p.reason() != EligibilityChecker.Reason.LOAN_LIMIT_REACHED)
             .toList();
     String name = authService.getProfile(borrower.userId()).getFullName();
-    return new MemberSummary(borrower, name, itemsOut, problems);
+    // Shown at the desk even below the blocking threshold (step 296): staff can take cash
+    // before a small balance grows into one, rather than waiting for FINES_BLOCK_BORROWING.
+    Money owed = eligibility.owed(borrower.memberId());
+    return new MemberSummary(borrower, name, itemsOut, problems, owed);
   }
 
   private static Preview preview(MemberSummary member, List<ItemCheck> items) {

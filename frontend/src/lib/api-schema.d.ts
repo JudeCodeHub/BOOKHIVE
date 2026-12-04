@@ -3724,6 +3724,7 @@ export interface components {
             /** Format: int32 */
             loanDays: number;
             problems: components["schemas"]["ProblemSummary"][];
+            owed: number;
         };
         ProblemSummary: {
             /** @enum {string} */

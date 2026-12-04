@@ -238,7 +238,12 @@ export function CheckoutDesk() {
       )}
       {member && !receipt && (
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <MemberCard key={member.memberId} member={member} onClear={clear} />
+          <MemberCard
+            key={member.memberId}
+            member={member}
+            onClear={clear}
+            onPaid={() => void preview.refetch()}
+          />
           <div className="grid gap-4">
             <CheckoutList
               items={items}

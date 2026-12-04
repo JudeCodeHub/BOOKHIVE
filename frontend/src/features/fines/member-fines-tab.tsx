@@ -21,13 +21,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { FormAlert } from "@/features/auth/auth-card";
 import { useAuthErrorMessage } from "@/features/auth/errors";
+import { CashDialog } from "@/features/fines/cash-dialog";
 import { ApiError, api, type Schema } from "@/lib/api";
 import { useMoney } from "@/lib/formats";
 
 type MemberFines = Schema<"MemberFinesResponse">;
 type Fine = Schema<"FineSummary">;
 type Line = Schema<"FineLineSummary">;
-type Receipt = Schema<"CashReceiptResponse">;
 
 /** A waiver reason must be this long (the backend asks for 5..500). */
 const MIN_REASON = 5;
@@ -215,127 +215,6 @@ function LedgerLine({ line }: { line: Line }) {
   );
 }
 
-/** Take cash at the desk: how much, and the number on the paper receipt. */
-function CashDialog({
-  open,
-  onOpenChange,
-  memberId,
-  owed,
-  oldest,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  memberId: string;
-  owed: number;
-  /** The fine the money goes to first, shown so the librarian knows where it lands */
-  oldest?: string;
-}) {
-  const t = useTranslations("StaffFines");
-  const money = useMoney();
-  const errorMessage = useAuthErrorMessage();
-  const queryClient = useQueryClient();
-  const [amount, setAmount] = useState("");
-  const [receiptNo, setReceiptNo] = useState("");
-  const [errors, setErrors] = useState<{ amount?: string; receiptNo?: string }>({});
-
-  const close = () => {
-    onOpenChange(false);
-    setAmount("");
-    setReceiptNo("");
-    setErrors({});
-  };
-
-  const pay = useMutation({
-    mutationFn: (body: { amount: number; receiptNo: string }) =>
-      api.post<Receipt>(`/staff/members/${memberId}/fines/cash`, body),
-    onSuccess: (receipt) => {
-      toast.success(
-        t("cashTaken", {
-          total: money(receipt.total),
-          count: receipt.allocations.length,
-          balance: money(receipt.balanceAfter),
-        }),
-      );
-      void queryClient.invalidateQueries({ queryKey: ["staff", "fines", memberId] });
-      close();
-    },
-    onError: (error) => toast.error(errorMessage(error)),
-  });
-
-  const submit = () => {
-    const value = Number(amount);
-    const next: typeof errors = {};
-    if (!amount.trim() || Number.isNaN(value) || value <= 0) next.amount = t("amountInvalid");
-    else if (value > owed) next.amount = t("amountTooMuch", { owed: money(owed) });
-    if (!receiptNo.trim()) next.receiptNo = t("receiptRequired");
-    else if (!/^[A-Za-z0-9/-]+$/.test(receiptNo.trim())) next.receiptNo = t("receiptInvalid");
-    setErrors(next);
-    if (Object.keys(next).length === 0) {
-      pay.mutate({ amount: value, receiptNo: receiptNo.trim() });
-    }
-  };
-
-  return (
-    <Dialog open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t("cashTitle")}</DialogTitle>
-          <DialogDescription>
-            {oldest ? t("cashHelpOldest", { description: oldest }) : t("cashHelp")}
-          </DialogDescription>
-        </DialogHeader>
-
-        <div className="grid gap-4">
-          <FormField label={t("amount")} hint={t("owedNow", { owed: money(owed) })} required>
-            {(field) => (
-              <Input
-                {...field}
-                type="number"
-                inputMode="decimal"
-                min="0.01"
-                step="0.01"
-                max={owed}
-                autoFocus
-                value={amount}
-                onChange={(event) => {
-                  setAmount(event.target.value);
-                  setErrors((e) => ({ ...e, amount: undefined }));
-                }}
-              />
-            )}
-          </FormField>
-          {errors.amount && <FormAlert>{errors.amount}</FormAlert>}
-
-          <FormField label={t("receiptNo")} hint={t("receiptHint")} required>
-            {(field) => (
-              <Input
-                {...field}
-                value={receiptNo}
-                maxLength={40}
-                onChange={(event) => {
-                  setReceiptNo(event.target.value);
-                  setErrors((e) => ({ ...e, receiptNo: undefined }));
-                }}
-              />
-            )}
-          </FormField>
-          {errors.receiptNo && <FormAlert>{errors.receiptNo}</FormAlert>}
-        </div>
-
-        <DialogFooter>
-          <Button variant="secondary" onClick={close}>
-            {t("cancel")}
-          </Button>
-          <Button disabled={pay.isPending} onClick={submit}>
-            {pay.isPending ? t("working") : t("cashConfirm")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-/** Waive all or part of one fine, with a reason for the ledger and the audit log. */
 function WaiveDialog({
   open,
   onOpenChange,
