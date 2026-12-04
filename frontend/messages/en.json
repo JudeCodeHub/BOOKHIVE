@@ -773,7 +773,6 @@
       "holds": "Holds",
       "fines": "Fines",
       "history": "History",
-      "comingSoon": "This appears here once lending is built (circulation phase).",
       "email": "Email",
       "phone": "Phone",
       "language": "Language",
@@ -801,6 +800,70 @@
       "working": "Saving…",
       "historyPrivate": "Reading history is private: staff only see the books a member has out now (Loans tab).",
       "noHoldsYet": "Holds become possible once the membership is approved."
+    }
+  },
+  "StaffFines": {
+    "metaTitle": "Fines",
+    "deskTitle": "Fines at the desk",
+    "deskHelp": "Find the member to see what they owe, take cash, or waive a charge.",
+    "balance": "Owes now",
+    "credit": "Owed to the member",
+    "blocked": "Borrowing is blocked: the balance has reached {amount}.",
+    "empty": "This member has never been charged a fine.",
+    "takeCash": "Take cash",
+    "waive": "Waive",
+    "charged": "Charged",
+    "owing": "Still owed",
+    "accruing": "Still growing",
+    "chargedOn": "Charged {date}",
+    "settledOn": "Settled {date}",
+    "ledger": "Show the ledger",
+    "reference": "Receipt {reference}",
+    "cancel": "Cancel",
+    "working": "Saving…",
+    "amount": "Amount received",
+    "amountInvalid": "Enter an amount greater than zero.",
+    "amountTooMuch": "That is more than the {owed} owed.",
+    "owedNow": "{owed} owed now",
+    "receiptNo": "Receipt number",
+    "receiptHint": "The number on the paper receipt you give the member.",
+    "receiptRequired": "Enter the receipt number.",
+    "receiptInvalid": "Use letters, numbers, slashes and dashes only.",
+    "cashTitle": "Record cash paid",
+    "cashHelp": "The money goes against the oldest unpaid fine first.",
+    "cashHelpOldest": "The money goes against the oldest unpaid fine first: {description}.",
+    "cashConfirm": "Record payment",
+    "cashTaken": "{total} recorded against {count, plural, one {# fine} other {# fines}}. Balance now {balance}.",
+    "waiveTitle": "Waive a fine",
+    "waiveHelp": "{description} — {owed} still owed. Leave the amount empty to waive all of it.",
+    "waiveAmount": "Amount to waive",
+    "waiveAmountHint": "Leave empty to waive the whole balance.",
+    "waiveTooMuch": "That is more than the {owed} still owed.",
+    "waiveConfirm": "Waive",
+    "waived": "Waived: {description}.",
+    "reason": "Reason",
+    "reasonTooShort": "Give a reason of at least {min} characters. It goes in the ledger and the audit log.",
+    "types": {
+      "OVERDUE": "Late return",
+      "LOST": "Lost book",
+      "DAMAGE": "Damage",
+      "MEMBERSHIP_FEE": "Membership fee"
+    },
+    "statuses": {
+      "OPEN": "Unpaid",
+      "SETTLED": "Paid",
+      "CANCELLED": "Cancelled"
+    },
+    "kinds": {
+      "CHARGE": "Charged",
+      "PAYMENT": "Paid",
+      "WAIVER": "Waived",
+      "CANCELLATION": "Cancelled",
+      "REFUND": "Refunded"
+    },
+    "methods": {
+      "CASH": "cash",
+      "ONLINE": "online"
     }
   },
   "StaffCatalog": {
