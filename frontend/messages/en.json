@@ -1326,6 +1326,54 @@
       "NOT_NEEDED_YET": "Renewing today wouldn't give you a later due date. Try again closer to the due date."
     }
   },
+  "MyFines": {
+    "metaTitle": "Fines & payments",
+    "title": "Fines & payments",
+    "notMember": "You aren't a library member yet. <link>Apply for membership</link> first.",
+    "owedLabel": "You owe",
+    "creditLabel": "The library owes you",
+    "clear": "You have nothing to pay. Thank you!",
+    "clearNote": "A charge appears here if a book comes back late, or is lost or damaged.",
+    "blockAtNote": "Borrowing pauses once you owe {amount}.",
+    "blocked": "Borrowing is paused",
+    "blockedNote": "You owe {amount} or more, so you can't borrow again until the balance is paid.",
+    "payNote": "Pay at the library desk and staff will mark it paid straight away.",
+    "show": "Fines to show",
+    "showOpen": "Unpaid",
+    "showAll": "All",
+    "empty": "You have no unpaid fines.",
+    "emptyAll": "You have never been charged a fine.",
+    "charged": "Charged",
+    "owing": "Still owed",
+    "accruing": "Still growing",
+    "accruingNote": "This grows each day until the book is back at the library.",
+    "chargedOn": "Charged {date}",
+    "settledOn": "Settled {date}",
+    "ledger": "Show the detail",
+    "reference": "Receipt {reference}",
+    "types": {
+      "OVERDUE": "Late return",
+      "LOST": "Lost book",
+      "DAMAGE": "Damage",
+      "MEMBERSHIP_FEE": "Membership fee"
+    },
+    "statuses": {
+      "OPEN": "Unpaid",
+      "SETTLED": "Paid",
+      "CANCELLED": "Cancelled"
+    },
+    "kinds": {
+      "CHARGE": "Charged",
+      "PAYMENT": "Paid",
+      "WAIVER": "Waived",
+      "CANCELLATION": "Cancelled",
+      "REFUND": "Refunded"
+    },
+    "methods": {
+      "CASH": "cash",
+      "ONLINE": "online"
+    }
+  },
   "ReadingHistory": {
     "metaTitle": "Reading history",
     "title": "Reading history",
