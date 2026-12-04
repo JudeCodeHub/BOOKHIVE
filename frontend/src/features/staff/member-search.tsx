@@ -30,7 +30,16 @@ type MemberSummary = Schema<"MemberSummary">;
  * the staff header's quick lookup and a barcode scanner (which "types" the number and presses
  * Enter) both land here, and results can be bookmarked or shared.
  */
-export function MemberSearch() {
+export function MemberSearch({
+  tab,
+}: {
+  /**
+   * Which tab of the member's page a result opens. The fines desk sends staff straight to
+   * "fines". A plain string, not a function: this component is used from server pages, and a
+   * function can't cross that boundary.
+   */
+  tab?: string;
+} = {}) {
   const t = useTranslations("StaffMembers");
   const tCommon = useTranslations("Common");
   const format = useFormatter();
@@ -110,7 +119,7 @@ export function MemberSearch() {
                 <TableRow key={member.id}>
                   <TableCell className="font-mono">
                     <Link
-                      href={`/staff/members/${member.id}`}
+                      href={`/staff/members/${member.id}${tab ? `?tab=${tab}` : ""}`}
                       className="font-medium underline-offset-4 hover:underline"
                     >
                       {member.memberNo}

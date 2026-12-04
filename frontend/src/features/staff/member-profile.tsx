@@ -3,7 +3,7 @@
 import { BackLink } from "@/components/layout/back-link";
 import { useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { HexLoader } from "@/components/brand/hex-loader";
@@ -21,6 +21,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { FormAlert } from "@/features/auth/auth-card";
 import { useAuthErrorMessage } from "@/features/auth/errors";
+import { MemberFinesTab } from "@/features/fines/member-fines-tab";
 import { MemberHoldsTab } from "@/features/holds/member-holds-tab";
 import { MemberLoansTab } from "@/features/loans/member-loans-tab";
 import { yearsSince } from "@/features/staff/applications-queue";
@@ -34,10 +35,15 @@ type Renewal = Schema<"RenewalResponse">;
 
 /**
  * A member's page for the desk (checklist step 144): details, current loans (step 247), holds
- * (step 265); fines fill in with their phase. Reading history is never shown to staff. Renew, suspend and reactivate are here too.
+ * (step 265) and fines (step 295). Reading history is never shown to staff. Renew, suspend and
+ * reactivate are here too.
  */
+const TABS: readonly string[] = ["details", "loans", "holds", "fines", "history"];
+
 export function MemberProfile() {
   const t = useTranslations("StaffMembers.profile");
+  // ?tab=fines lets the fines desk open this page on the right tab
+  const wanted = useSearchParams().get("tab") ?? "details";
   const tCommon = useTranslations("Common");
   const tErrors = useTranslations("Membership.errors");
   const v = useTranslations("Auth.validation");
@@ -143,7 +149,7 @@ export function MemberProfile() {
         )}
       </div>
 
-      <Tabs defaultValue="details">
+      <Tabs defaultValue={TABS.includes(wanted) ? wanted : "details"}>
         <TabsList aria-label={t("tabs")}>
           <TabsTrigger value="details">{t("details")}</TabsTrigger>
           <TabsTrigger value="loans">{t("loans")}</TabsTrigger>
@@ -221,13 +227,9 @@ export function MemberProfile() {
           )}
         </TabsContent>
 
-        {(["fines"] as const).map((tab) => (
-          <TabsContent key={tab} value={tab} className="pt-2">
-            <p className="rounded-lg border p-6 text-center text-sm text-muted-foreground">
-              {t("comingSoon")}
-            </p>
-          </TabsContent>
-        ))}
+        <TabsContent value="fines" className="pt-2">
+          <MemberFinesTab memberId={member.id} />
+        </TabsContent>
       </Tabs>
 
       <Dialog open={suspendOpen} onOpenChange={setSuspendOpen}>
