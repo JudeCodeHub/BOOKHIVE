@@ -71,6 +71,11 @@ public class EligibilityChecker {
     this.settings = settings;
   }
 
+  /** What this member currently owes in open fines (checklist step 296: the desk's warning). */
+  public Money owed(UUID memberId) {
+    return balance.of(memberId);
+  }
+
   /**
    * Problems with the member, whatever they borrow: status, expiry, fines, and the loan limit.
    *
